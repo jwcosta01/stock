@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project Model Canvas – Drink Stock</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f4f8;
+      padding: 24px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 22px;
+      color: #1a2e45;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #5a7184;
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+    .canvas {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .block {
+      background: #fff;
+      border-radius: 10px;
+      padding: 14px 16px;
+      border-top: 4px solid #ccc;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .block h3 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .block ul { list-style: none; padding: 0; }
+    .block ul li {
+      font-size: 12.5px;
+      color: #2d3748;
+      padding: 3px 0 3px 14px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .block ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      opacity: 0.5;
+    }
+
+    .justificativa { border-color: #e53e3e; } .justificativa h3 { color: #e53e3e; }
+    .produto       { border-color: #dd6b20; } .produto h3       { color: #dd6b20; }
+    .objetivos     { border-color: #d69e2e; } .objetivos h3     { color: #d69e2e; }
+    .beneficios    { border-color: #38a169; } .beneficios h3    { color: #38a169; }
+    .partes        { border-color: #3182ce; } .partes h3        { color: #3182ce; }
+    .equipe        { border-color: #805ad5; } .equipe h3        { color: #805ad5; }
+    .premissas     { border-color: #00b5d8; } .premissas h3     { color: #00b5d8; }
+    .riscos        { border-color: #e53e3e; } .riscos h3        { color: #e53e3e; }
+    .restricoes    { border-color: #718096; } .restricoes h3    { color: #718096; }
+    .entregas      { border-color: #38a169; } .entregas h3      { color: #38a169; }
+
+    .linha-topo {
+      grid-column: 1 / 6;
+      background: #1a2e45;
+      color: white;
+      border-radius: 10px;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .linha-topo .projeto { font-size: 16px; font-weight: 700; }
+    .linha-topo .parceiro { font-size: 13px; opacity: 0.85; }
+    .linha-topo .inst { font-size: 11px; opacity: 0.65; text-align: right; }
+
+    .print-note {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 11px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Project Model Canvas</h1>
+<p class="subtitle">PUC Minas · Análise e Desenvolvimento de Sistemas · Eixo 5 · Turma 03 · 2026/1</p>
+
+<div class="canvas">
+
+  <div class="linha-topo">
+    <div>
+      <div class="projeto">🍺 Drink Stock — "Rápido no App, Gelado na Mão."</div>
+      <div class="parceiro">Sistema de Controle de Estoque e Venda de Bebidas</div>
+    </div>
+    <div class="inst">
+      Parceiro: HT Bebidas (Pampulha, BH)<br/>
+      Orientador: Prof. José Wilson da Costa
+    </div>
+  </div>
+
+  <!-- Linha 1 -->
+  <div class="block justificativa">
+    <h3>📌 Justificativa</h3>
+    <ul>
+      <li>A HT Bebidas controla estoque de forma manual (planilhas/anotações)</li>
+      <li>Ausência de sistema integrado dificulta gestão de vendas e reposição</li>
+      <li>Erros frequentes na contagem e perda de informações</li>
+      <li>Dificuldade em emitir notas e registrar clientes com agilidade</li>
+      <li>Necessidade de informatizar processos para crescer com eficiência</li>
+    </ul>
+  </div>
+
+  <div class="block produto">
+    <h3>🛠️ Produto / Solução</h3>
+    <ul>
+      <li>Sistema web de controle de estoque e vendas de bebidas</li>
+      <li>Cadastro de clientes e produtos (bebidas)</li>
+      <li>Registro e controle automático de estoque (entradas/saídas)</li>
+      <li>Realização e registro de vendas</li>
+      <li>Emissão de notas/comprovantes</li>
+      <li>Interface responsiva para desktop e mobile</li>
+    </ul>
+  </div>
+
+  <div class="block objetivos">
+    <h3>🎯 Objetivos</h3>
+    <ul>
+      <li>Centralizar cadastro de produtos e clientes</li>
+      <li>Automatizar controle de entrada e saída de estoque</li>
+      <li>Registrar vendas com atualização automática do estoque</li>
+      <li>Emitir notas/comprovantes de venda</li>
+      <li>Gerar relatório do estoque atual</li>
+      <li>Oferecer interface simples para Caixa e Gerente</li>
+    </ul>
+  </div>
+
+  <div class="block beneficios">
+    <h3>✅ Benefícios</h3>
+    <ul>
+      <li>Eliminação de erros no controle manual</li>
+      <li>Agilidade no atendimento ao cliente (caixa)</li>
+      <li>Visibilidade em tempo real do estoque disponível</li>
+      <li>Melhor tomada de decisão na reposição de produtos</li>
+      <li>Emissão rápida de notas e comprovantes</li>
+      <li>Gestão mais profissional para a adega</li>
+    </ul>
+  </div>
+
+  <div class="block partes">
+    <h3>👥 Partes Interessadas</h3>
+    <ul>
+      <li><strong>HT Bebidas</strong> — parceiro (Pampulha, BH)</li>
+      <li><strong>Henrique e Tatiane</strong> — donos da adega</li>
+      <li><strong>Caixa</strong> — usuário: registra vendas e clientes</li>
+      <li><strong>Gerente</strong> — usuário: cadastra produtos e consulta estoque</li>
+      <li><strong>PUC Minas / NIT</strong> — instituição de ensino</li>
+      <li><strong>Prof. José Wilson da Costa</strong> — orientador</li>
+    </ul>
+  </div>
+
+  <!-- Linha 2 -->
+  <div class="block equipe">
+    <h3>🧑‍💻 Equipe</h3>
+    <ul>
+      <li>Barbara Benedetti Cavalcante</li>
+      <li>Farley Rodrigues De Souza</li>
+      <li>Gustavo Vinicius De Souza Oliveira</li>
+      <li>Herbert Sandinha</li>
+      <li>Reinaldo Barbosa Lima</li>
+    </ul>
+  </div>
+
+  <div class="block premissas">
+    <h3>💡 Premissas</h3>
+    <ul>
+      <li>Parceiro (HT Bebidas) disponível para reuniões e validações</li>
+      <li>Equipe com acesso a ferramentas de desenvolvimento web</li>
+      <li>Tecnologias gratuitas / open source</li>
+      <li>Banco de dados relacional para persistência</li>
+      <li>Acesso à internet pelo parceiro para uso do sistema</li>
+    </ul>
+  </div>
+
+  <div class="block riscos">
+    <h3>⚠️ Riscos</h3>
+    <ul>
+      <li>Dificuldade de comunicação e disponibilidade do parceiro</li>
+      <li>Mudanças de escopo durante o desenvolvimento</li>
+      <li>Atrasos por incompatibilidade de agenda da equipe</li>
+      <li>Complexidade da emissão de notas fiscais</li>
+      <li>Restrições de prazo do calendário acadêmico</li>
+    </ul>
+  </div>
+
+  <div class="block restricoes">
+    <h3>🚧 Restrições</h3>
+    <ul>
+      <li>Entrega até o final do semestre (2026/1)</li>
+      <li>Sem módulo de backend separado</li>
+      <li>Equipe de 5 integrantes</li>
+      <li>Uso de tecnologias definidas pela PUC Minas</li>
+      <li>Prazo de cada etapa fixado pelo calendário</li>
+    </ul>
+  </div>
+
+  <div class="block entregas">
+    <h3>📦 Entregas por Etapa</h3>
+    <ul>
+      <li><strong>Etapa 1:</strong> Documentação + CRUD de bebidas</li>
+      <li><strong>Etapa 2:</strong> Estoque, vendas e relatório</li>
+      <li><strong>Etapa 3:</strong> Nota fiscal + testes</li>
+      <li><strong>Etapa 4:</strong> Implantação + apresentação final</li>
+    </ul>
+  </div>
+
+</div>
+
+<p class="print-note">💡 Para capturar: abra no navegador → Ctrl+P → "Salvar como PDF" → inserir no documento como imagem</p>
+
+</body>
+</html>
